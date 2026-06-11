@@ -1,0 +1,240 @@
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4fff4;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2e8b57;
+            margin-bottom: 8px;
+            font-size: 1.8rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 24px;
+            padding: 12px;
+            background: #f4fff4;
+            border-radius: 8px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #2e8b57;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .entrada {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 2px solid #2e8b57;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #1a6b3f;
+            box-shadow: 0 0 0 3px rgba(46,139,87,0.15);
+        }
+
+        #btnAdicionar {
+            background: #2e8b57;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: background 0.2s, transform 0.1s;
+            white-space: nowrap;
+        }
+
+        #btnAdicionar:hover { background: #226b43; }
+        #btnAdicionar:active { transform: scale(0.97); }
+
+        .filtros {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .btn-filtro {
+            padding: 6px 16px;
+            border: 2px solid #2e8b57;
+            border-radius: 20px;
+            background: transparent;
+            color: #2e8b57;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-filtro.ativo {
+            background: #2e8b57;
+            color: white;
+        }
+
+        .btn-filtro:hover:not(.ativo) {
+            background: #e8f5ee;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #2e8b57;
+            color: white;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        th:last-child { text-align: center; }
+
+        td {
+            border: 1px solid #ddd;
+            padding: 12px 16px;
+            vertical-align: middle;
+        }
+
+        td:last-child { text-align: center; white-space: nowrap; }
+
+        .btn-remover {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn-remover:hover { background: #c0392b; }
+        .btn-remover:active { transform: scale(0.96); }
+
+        .btn-concluir {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-right: 6px;
+            font-size: 0.85rem;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn-concluir:hover { background: #217dbb; }
+        .btn-concluir:active { transform: scale(0.96); }
+
+        tr.concluida td:first-child {
+            text-decoration: line-through;
+            color: #6c757d;
+        }
+
+        tr.concluida {
+            background: #d4edda;
+        }
+
+        tr.concluida .btn-concluir {
+            background: #28a745;
+        }
+
+        tr.concluida .btn-concluir:hover {
+            background: #1e7e34;
+        }
+
+        tr.nova-linha {
+            animation: entrar 0.25s ease-out;
+        }
+
+        @keyframes entrar {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .vazio {
+            text-align: center;
+            padding: 32px;
+            color: #999;
+            font-style: italic;
+        }
+
+        .tag-pendente {
+            display: inline-block;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffc107;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        .tag-concluida {
+            display: inline-block;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #28a745;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 16px; }
+            .container { padding: 20px 16px; }
+            h1 { font-size: 1.4rem; }
+            .entrada { flex-direction: column; }
+            #btnAdicionar { width: 100%; }
+        }
