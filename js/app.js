@@ -1,92 +1,75 @@
-const input = document.querySelector("#tarefa");
-const botao = document.querySelector("#btnAdicionar");
-const lista = document.querySelector("#lista");
+const input = document.getElementById("tarefa");
+const botao = document.getElementById("btnAdicionar");
+const lista = document.getElementById("lista");
 
 let filtro = "todos";
 let tarefas = JSON.parse(localStorage.getItem("cuidados")) || [];
 
-const salvar = () =>
+function salvar() {
     localStorage.setItem("cuidados", JSON.stringify(tarefas));
-
-const stats = () => {
-    const total = tarefas.length;
-    const concluidas = tarefas.filter(t => t.concluida).length;
-
-    document.querySelector("#totalCount").textContent = total;
-    document.querySelector("#pendenteCount").textContent = total - concluidas;
-    document.querySelector("#concluidaCount").textContent = concluidas;
-};
+}
 
 function render() {
     lista.innerHTML = "";
 
     let dados = tarefas.filter(t =>
         filtro === "pendentes" ? !t.concluida :
-        filtro === "concluidas" ? t.concluida :
-        true
+        filtro === "concluidas" ? t.concluida : true
     );
 
     if (!dados.length) {
-        lista.innerHTML =
-            `<tr><td colspan="2" class="vazio">Nenhum item encontrado 🌿</td></tr>`;
-        return stats();
+        lista.innerHTML = `<tr><td colspan="2">Nenhum cuidado cadastrado 🌿</td></tr>`;
+        return;
     }
 
     dados.forEach(t => {
-        const tr = document.createElement("tr");
-        if (t.concluida) tr.classList.add("concluida");
-
-        tr.innerHTML = `
-            <td>
-                ${t.texto}
-                <span class="${t.concluida ? "tag-concluida" : "tag-pendente"}">
-                    ${t.concluida ? "Feito" : "Pendente"}
-                </span>
-            </td>
-            <td>
-                <button class="c">✔</button>
-                <button class="r">❌</button>
-            </td>
+        lista.innerHTML += `
+            <tr>
+                <td>${t.texto} ${t.concluida ? "✅" : "⏳"}</td>
+                <td>
+                    <button onclick="concluir(${t.id})">✔</button>
+                    <button onclick="remover(${t.id})">❌</button>
+                </td>
+            </tr>
         `;
+    });
+}
 
-        tr.querySelector(".c").onclick = () => {
-            t.concluida = !t.concluida;
-            salvar(); render();
-        };
+function adicionar() {
+    const texto = input.value.trim();
 
-        tr.querySelector(".r").onclick = () => {
-            tarefas = tarefas.filter(x => x.id !== t.id);
-            salvar(); render();
-        };
+    if (!texto) {
+        alert("Digite uma atividade!");
+        return;
+    }
 
-        lista.appendChild(tr);
+    tarefas.push({
+        id: Date.now(),
+        texto,
+        concluida: false
     });
 
-    stats();
-}
-
-function add() {
-    const txt = input.value.trim();
-    if (!txt) return alert("Digite uma tarefa!");
-
-    tarefas.push({ id: Date.now(), texto: txt, concluida: false });
     input.value = "";
-    salvar(); render();
+    salvar();
+    render();
 }
 
-botao.onclick = add;
+function concluir(id) {
+    const tarefa = tarefas.find(t => t.id === id);
+    tarefa.concluida = !tarefa.concluida;
+    salvar();
+    render();
+}
 
-input.onkeydown = e => e.key === "Enter" && add();
+function remover(id) {
+    tarefas = tarefas.filter(t => t.id !== id);
+    salvar();
+    render();
+}
 
-document.querySelectorAll(".btn-filtro").forEach(b =>
-    b.onclick = () => {
-        document.querySelectorAll(".btn-filtro")
-            .forEach(x => x.classList.remove("ativo"));
-
-        b.classList.add("ativo");
-        filtro = b.dataset.filtro;
-        render();
-    }
-);
+botao.addEventListener("click", adicionar);
+input.addEventListener("keypress", e => {
+    if (e.key === "Enter") adicionar();
+});
 
 render();
